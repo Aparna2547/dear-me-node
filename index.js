@@ -3,22 +3,25 @@ import router from './routes/router.js';
 import connectDB from './helper/db.js';
 import cors from 'cors';
 
-
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
+
+const allowedOrigins = [
+  'http://localhost:5173',
+  process.env.ORIGIN,
+].filter(Boolean);
 
 app.use(cors({
-  origin: 'http://localhost:5173', // your Vite dev server
-  credentials: true, // only needed if you switch to cookies later
+  origin: allowedOrigins,
+  credentials: true,
 }));
-
 
 // Middleware to parse JSON
 app.use(express.json());
 
 // Sample route
 app.use('/', router);
-connectDB()
+connectDB();
 
 // Start the server
 app.listen(PORT, () => {
