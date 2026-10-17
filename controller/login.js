@@ -68,4 +68,32 @@ const updateProfile = async (req, res) => {
   }
 };
 
-export { login, signup, profile,updateProfile };
+const resetPassword = async (req, res) => {
+  try {
+    const { email, newPassword } = req.body;
+
+    if (!email || !newPassword) {
+      return res.status(400).json({ message: 'Email and new password are required' });
+    }
+
+    if (newPassword.length < 6) {
+      return res.status(400).json({ message: 'Password must be at least 6 characters' });
+    }
+
+    const user = await User.findOne({ email });
+    if (!user) {
+      return res.status(404).json({ message: 'No user registered with this email' });
+    }
+
+    const hashedPassword = await bcrypt.hash(newPassword, 10);
+    user.password = hashedPassword;
+    await user.save();
+
+    return res.status(200).json({ message: 'Password reset successfully! Please sign in with your new password.' });
+  } catch (e) {
+    console.error(e);
+    return res.status(500).json({ message: 'Server error', error: e.message });
+  }
+};
+
+export { login, signup, profile, updateProfile, resetPassword };

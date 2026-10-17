@@ -1,6 +1,6 @@
 import express from 'express';
 import { Router } from 'express';
-import { login, signup, profile,updateProfile } from '../controller/login.js';
+import { login, signup, profile, updateProfile, resetPassword } from '../controller/login.js';
 import {
   createRoutine,
   getRoutines,
@@ -26,6 +26,8 @@ const router = Router();
 
 router.post('/login', login);
 router.post('/signup', signup);
+router.post('/reset-password', resetPassword);
+router.post('/forgot-password', resetPassword);
 router.get('/user/profile', authMiddleware, profile);
 router.put('/user/profile', authMiddleware, updateProfile);
 

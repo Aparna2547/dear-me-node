@@ -16,11 +16,23 @@ const routineSchema = new mongoose.Schema(
       required: true,
     },
     time: {
-      type: Date,
+      type: String,
     },
     completed: {
       type: Boolean,
       default: false,
+    },
+    category: {
+      type: String,
+      default: 'General',
+    },
+    reminder: {
+      type: Boolean,
+      default: true,
+    },
+    days: {
+      type: [String],
+      default: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
     },
   },
   { timestamps: true }
